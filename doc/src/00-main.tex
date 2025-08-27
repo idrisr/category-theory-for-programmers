@@ -5,7 +5,24 @@
 \date{October 2024}
 \author{Idris}
 \begin{document}
-\maketitle{}
+% \maketitle{}
+
+\tableofcontents
+\part{Composition}
+\chapter{Category: Essence of Computation}
+
+We want the surface area of to increase at a slower rate than the volume.
+Surface area is what we keep in head, while the volume is the full code.  We
+want to grow the code at a faster rate than what we must be aware of.
+
+\chapter{Types and Functions}
+The main purpose of types is to prevent us from running programs which have
+logic errors. The type systems lets us express a kind of logic, which gets
+checked to see if our types are consistent within the program. If yes, the
+program will compile and we can run it. If not, you'll get a nasty message and
+maybe a helpful hint about how to fix your error.
+
+\chapter{Categories Great and Small}
 
 \setcounter{chapter}{3}
 \chapter{Kliesli Categories}
@@ -63,6 +80,22 @@
 	Means that there's only one isomorphism relating the two isomorphic objects.
 \end{definition}
 
+\begin{example}{Unique up to Isomorphism}{}
+	Suppose two 1-dimensional vector spaces, $V$ and $W$ over some field $F$.
+	They’re isomorphic, but every nonzero linear map $V \to W$ is an iso.
+	Infinitely many choices. So: unique up to iso, but not unique up to unique
+	iso.
+\end{example}
+
+\begin{example}{Unique up to Unique Isomorphism}{}
+	In any category, if $I_1$ and $I_2$ are both initial objects, then there is
+	exactly one isomorphism $I_1 \to I_2$.
+	This follows because there’s exactly one arrow $I_1 \to I_2$ and one arrow
+	$I_2 \to I_1$, and their composites must be the unique endo-arrows, i.e. the identities.
+	So initial objects are unique up to \emph{unique} iso, which means there is
+	only one isomorphism between $I_1$ and $I_2$.
+\end{example}
+
 \begin{intuition}{Product}{}
 	The shape of a product is an object with two projections to two other
 	objects. So if we fix the two objects $a$ and $b$, then we have a set of
@@ -105,11 +138,11 @@
 	\textbf{Hask}, and then devise this thing using haskell.
 
 	\begin{haskell}{}
-		data A
-		data B
-		data C
-		type D = (A, B, C)
-		type E = (A, B) -- E is the proudct of A and B
+data A
+data B
+data C
+type D = (A, B, C)
+type E = (A, B) -- E is the proudct of A and B
 	\end{haskell}
 	\begin{figure}[H]
 		\begin{center}
@@ -128,6 +161,166 @@
 		\caption{Product}
 	\end{figure}
 \end{example}
+
+\begin{definition}{Coproduct}{}
+	The coproduct is an object in relation to two others. From the figure below
+	we see that $X + Y$ is one object, and for any other object $A$ with morphisms
+	$f: X \rightarrow A$ and $g: Y \rightarrow A$, we can factor both $f$ and $g$
+	so that
+	\begin{align*}
+		\alpha & : X+Y \rightarrow A    \\
+		f      & = \iota_1 \cdot \alpha \\
+		g      & = \iota_2 \cdot \alpha
+	\end{align*}
+
+	This gives intuition for why $X+Y$ is called the coproduct of $X$ and $Y$:
+	for any object $A$ receiving arrows from $X$ and $Y$, those arrows factor
+	uniquely through the coproduct $X+Y$.
+	\begin{figure}[H]
+		\begin{center}
+			\input{figures/05-coproduct.tex}
+		\end{center}
+		\caption{Coproduct}
+	\end{figure}
+\end{definition}
+
+\begin{exercise}{}{}
+	Show that the terminal object is unique up to unique isomorphism.
+	\tcblower{}
+	The terminal object has exactly one incoming morphism  from every other
+	object in the category. Let us assume two such terminal objects $X$ and $Y$.
+
+	$X$ would have one incoming arrow from $Y$, and $Y$ would have one incoming
+	arrow from $X$, since both are terminal. Similarly, $X$ and $Y$ have a
+	unique identity arrow.  Since $X$ and $Y$ and both terminal objects, they
+	are isomorphic such that $f: X \to Y$ and $g: Y \to X$, such that
+	$\text{id}_X = g \circ f$ and $\text{id}_Y = f \circ g$. Thus we have shown
+	that $X$ and $Y$ are isomorphic.
+\end{exercise}
+
+\begin{exercise}{}{}
+	What is a product of two objects in a poset? Hint: Use the universal
+	construction.
+	\tcblower{}
+	Suppose the set $A$ with the relation $\leq$. If we take the objects $5$ and
+	$10$, then the product between them is the lower value. Any arrow that goes
+	to $10$, can be factored as arrow to $5$ first.
+
+	\begin{align*}
+		A = \set{1, 2, 5, 10}
+	\end{align*}
+\end{exercise}
+
+\begin{exercise}{}{}
+	What is a product of two objects in a poset? Hint: Use the universal
+	construction.
+	\tcblower{}
+	In a poset $(A,\leq)$ seen as a category, a product of $x,y \in A$ is their
+	\emph{greatest lower bound} (meet). It is an element $p$ such that
+	$p \leq x$, $p \leq y$, and for any $z$ with $z \leq x, y$, we have
+	$z \leq p$.
+
+	For example, in $A=\{1,2,5,10\}$ with the usual order, the product of $5$
+	and $10$ is $5$, since $5$ is the largest element below both.
+
+	If we picked a lower bound, but not the greatest lower bound, then any lower
+	bound greater than the chosen lower bound, such as the greatest lower bound,
+	could not factored.
+
+	\begin{center}
+		\begin{tikzpicture}[node distance=2cm]
+			% \draw[help lines] (0, 0) grid (5, 5);
+			\node (10) at (2, 2) {10};
+			\node[below right of=10] (2) {2};
+			\node[below left of=10] (5) {5};
+			\node[below of=10] (1) {1};
+			\draw[->] (5) -- (10) ;
+			\draw[->] (2) -- (10) ;
+			\draw[->] (1) -- (2) ;
+			\draw[->] (1) -- (5) ;
+			\draw[->] (1) -- (10) ;
+			\draw[->] (2) -- (5) ;
+		\end{tikzpicture}
+	\end{center}
+\end{exercise}
+
+\begin{exercise}{}{}
+	What is a coproduct of two objects in a poset?
+	\tcblower{}
+	Lowest upper bound.
+
+	\tcblower{}
+	In a poset $(P,\leq)$, the coproduct of $x,y\in P$ is their
+	\emph{least upper bound} (supremum). It is an element $q$ such that
+	$x \le q$, $y \le q$, and for any $z$ with $x,y \le z$, we have $q \le z$.
+\end{exercise}
+
+\begin{figure}[H]
+	\centering
+	\begin{minipage}{0.45\textwidth}
+		\centering
+		\begin{tikzpicture}[node distance=2cm]
+			\node (xy) at (2, 2) {$X\times Y$};
+			\node (y)[below right of=xy] {$Y$};
+			\node (x)[below left of=xy] {$X$};
+			\node (c)[above of=xy] {$C$};
+			\draw[->] (c) -- (xy);
+			\draw[dashed, ->] (c) -- (x);
+			\draw[dashed, ->] (c) -- (y);
+			\draw[->] (xy) -- (x);
+			\draw[->] (xy) -- (y);
+		\end{tikzpicture}
+		\caption{Product}
+	\end{minipage}\hfill
+	\begin{minipage}{0.45\textwidth}
+		\centering
+		\begin{tikzpicture}[node distance=2cm]
+			\tikzset{arrow-style/.style={arrows={-Stealth[scale=1.5]}}};
+			\node (xy) at (2, 2) {$X + Y$};
+			\node (y)[below right of=xy] {$Y$};
+			\node (x)[below left of=xy] {$X$};
+			\node (c)[above of=xy] {$C$};
+			\draw[arrow-style] (xy) -- (c);
+			\draw[dashed, arrow-style] (x) -- (c);
+			\draw[dashed, arrow-style] (y) -- (c);
+			\draw[arrow-style] (x) -- (xy);
+			\draw[arrow-style] (y) -- (xy);
+		\end{tikzpicture}
+		\caption{Coproduct}
+	\end{minipage}
+\end{figure}
+
+\begin{center}
+	\begin{tabular}{lll}
+		\toprule
+		               & \textbf{Product}                       & \textbf{Coproduct}                         \\
+		\midrule
+		Universal role & Smallest \emph{domain} observing both  & Smallest \emph{codomain} receiving both    \\
+		Data           & $P$ with $\pi_1:P\to X,\;\pi_2:P\to Y$ & $Q$ with $\iota_1:X\to Q,\;\iota_2:Y\to Q$ \\
+		Property       & Any $C\to X,Y$ factors via $C\to P$    & Any $X,Y\to C$ factors via $Q\to C$        \\
+		Poset case     & $\inf\{X,Y\}$ (greatest lower bound)   & $\sup\{X,Y\}$ (least upper bound)          \\
+		Name intuition & “meet” / observation point             & “join” / probe                             \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\chapter{Simple Algebraic Data Types}
+continue here
+
+\part{Declarative Programming}
+\chapter{Free Monoids}
+
+\begin{center}
+	\begin{tabular}{ll}
+		\toprule
+		structure  & programming corresondence \\
+		\midrule
+		categories & strongly typed languages  \\
+		monoids    & untyped languages         \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
 
 % \printbibliography{}
 \printindex{}
