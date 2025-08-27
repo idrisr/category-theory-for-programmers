@@ -1,0 +1,25 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\tikzset{arc/.style={arrows={-Stealth[scale=1.5]}}}
+\newcommand{\basicCommute}[4]{
+    \node (x) at (0, 0) {$X$};
+    \node (y) at (2, 2) {$Y$};
+    \node (z) at (2, 0) {#1};
+    \node (xy) at (0, 2) {#2};
+    \node (pb) at (0.3, 1.65) {$\lrcorner$};
+    \draw[arc] (x) to node[below] {#3} (z);
+    \draw[arc] (y) to node[right] {#4} (z);
+    \draw[arc] (xy) to (x);
+    \draw[arc] (xy) to (y);
+}
+
+\begin{tikzpicture}[scale=1.0]
+    \basicCommute{$S$}{$W_1$}{$f_1$}{$g_1$}
+\end{tikzpicture}
+\begin{tikzpicture}[scale=1.0]
+    \basicCommute{$T$}{$W_2$}{$f_2$}{$g_2$}
+\end{tikzpicture}
+\end{document}

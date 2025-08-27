@@ -1,0 +1,134 @@
+\documentclass[openany, 12pt]{book}
+\input{preamble}
+
+\title{Category Theory for Programmers}
+\date{October 2024}
+\author{Idris}
+\begin{document}
+\maketitle{}
+
+\setcounter{chapter}{3}
+\chapter{Kliesli Categories}
+\begin{definition}{Kliesli Category}{}
+	It's a category based on a monad.
+	For our limited purposes, a Kleisli category has,
+	\begin{enumerate}[label = {(\arabic*)}]
+		\item as objects, the types of the underlying programming language.
+		\item Morphisms from type $A$ to type $B$ are functions that go from $A$ to
+		      a type derived from $B$ using the particular embellishment.
+	\end{enumerate}
+
+	Each Kleisli category defines its own way of composing such morphisms,
+	as well as the identity morphisms with respect to that composition. Later we’ll
+	see that the imprecise term “embellishment” corresponds to the notion of an
+	endofunctor in a category.
+\end{definition}
+
+\chapter{Products and Coproducts}
+
+\begin{intuition}{Universal Construction\index{universal construction}}{}
+	One can conceive of a universal construction as a kind of shape constructed
+	from objects and morphisms. One might find many instances of such a
+	``shape'', and then the additional tool needed is a ranking of those shapes,
+	such that we can designate as the most essential type of such a shape.
+	The only tool we have to find these shapes are morphisms.
+\end{intuition}
+
+\begin{intuition}{Universal Property\index{universal property}}{}
+	Some abstract property which characterizes a particular universal
+	construction.
+\end{intuition}
+
+\begin{definition}{Initial Object}{}
+	The initial object is one that only has one morphism from itself to very
+	other object in the category.
+\end{definition}
+
+\begin{theorem}{Initial Object Isomorphism}{}
+	\begin{enumerate}[label = {(\arabic*)}]
+		\item Suppose two initial objects, $i_1$ and $i_2$.
+		\item $i_1$ is initial, so there is a unique arrow $f: i_1\rightarrow i_2$.
+		\item $i_2$ is initial, so there is a unique arrow $g: i_2\rightarrow i_1$.
+		\item composition of $g\circ f : i_1\rightarrow i_1$.
+		\item $i_1$ is in a category, therefore it must have an identity $1_i :
+			      i_1\rightarrow i_1$.
+		\item $g\circ f$ must be the $1_i$, because there is only one arrow from
+		      $i_1$ to $i_1$ due to it being initial.
+		\item Since the composition $g\circ f$ is an isomorphism, $i_1$ and $i_2$
+		      are thus isomorphic.
+	\end{enumerate}
+\end{theorem}
+
+\begin{definition}{Unique up to unique morphism}{}
+	Means that there's only one isomorphism relating the two isomorphic objects.
+\end{definition}
+
+\begin{intuition}{Product}{}
+	The shape of a product is an object with two projections to two other
+	objects. So if we fix the two objects $a$ and $b$, then we have a set of
+	candidate objects that might be the ``best'' product.  So then we need some
+	criterion for deciding which is the best of the candidate set.
+
+	The best object $c$ is better than $c_1$ because there is a
+	\begin{enumerate}[label = {(\arabic*)}]
+		\item a morphism $f : c_1 \rightarrow c$
+		\item such that the projections from $c_1$ to $a$ and $b$ can both be
+		      written in terms of the morphism $f$ and the projections from $c$ to
+		      $a$ and $b$.
+	\end{enumerate}
+\end{intuition}
+
+\begin{definition}{Product}{}
+	The product is an object in relation to two other objects. From the figure
+	below we see that $X\times Y$ is one object, and for any other object $A$
+	with the morphisms $f: A\rightarrow X$ and $g: A\rightarrow Y$, we can
+	factor both $f$ and $g$ so that
+	\begin{align*}
+		a & : A \rightarrow X\times Y \\
+		f & = \alpha \cdot \pi_1      \\
+		g & = \alpha \cdot \pi_2
+	\end{align*}
+
+	Now we can get some intuition about why $X\times Y$ is called the product of
+	$X$ and $Y$, as for any object $A$ with arrows to $X$ and $Y$, those arrows
+	can be factored through the project object $X\times Y$.
+	\begin{figure}[H]
+		\begin{center}
+			\input{figures/01-product.tex}
+		\end{center}
+		\caption{Product}
+	\end{figure}
+\end{definition}
+
+\begin{example}{Product}{}
+	To come up with an example, we must our category. Let us choose the category
+	\textbf{Hask}, and then devise this thing using haskell.
+
+	\begin{haskell}{}
+		data A
+		data B
+		data C
+		type D = (A, B, C)
+		type E = (A, B) -- E is the proudct of A and B
+	\end{haskell}
+	\begin{figure}[H]
+		\begin{center}
+			\input{figures/02-products.tex}
+		\end{center}
+		\caption{Product}
+	\end{figure}
+\end{example}
+
+\begin{example}{Product in Poset}{}
+	Here the integer factors of 30, and the morphisms are the divides relation.
+	\begin{figure}[H]
+		\begin{center}
+			\input{figures/30-factor.tex}
+		\end{center}
+		\caption{Product}
+	\end{figure}
+\end{example}
+
+% \printbibliography{}
+\printindex{}
+\end{document}

@@ -1,0 +1,17 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[scale=3.0]
+    \tikzset{arrow-style/.style={arrows={-Stealth[scale=1.5]}}};
+    \tikzset{arc/.style={arrow-style}};
+    \tikzset{dashline/.style={arrow-style, dash pattern=on 5pt off 5pt}};
+    % \draw (0, 0) grid (2, 1);
+    \node (x) at (0, 1) {$X$};
+    \node (y) at (2, 1) {$Y$};
+    \node (xy) at (1, 0) {$X\sqcup Y$};
+    \draw[arc] (x) to node[left, xshift=-2mm] {$i_i$} (xy);
+    \draw[arc] (y) to node[right, xshift=2mm] {$i_2$} (xy);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+\begin{document}
+\def\myint{3}
+\begin{tikzpicture}[
+    yscale=-1,
+    node distance=1cm,
+    scale=1.2
+    ]
+    \tikzset{dot/.style 2 args={
+        circle,
+        inner sep=1mm,
+        fill=#1,
+        draw=#1,
+        label={[text=#1, anchor=south, font=\scriptsize]#2
+            }
+        }
+    };
+    \draw (0, 0) grid (4, \myint-1);
+    \newcommand{\mydata}{
+          0/\myint/red/$x_1$
+        , 1/\myint/green/$x_2$
+        , 2/\myint/green/$x_3$
+        , 3/\myint/red/$x_4$
+        , 4/\myint/blue/$x_5$
+        , 5/\myint-1/red/$y_3$
+        , 5/\myint-2/blue/$y_2$
+        , 5/\myint-3/green/$y_1$
+        , 0/\myint-1/red/{$(x_1, y_3)$}
+        , 1/\myint-3/green/{$(x_2, y_1)$}
+        , 2/\myint-3/green/{$(x_3, y_1)$}
+        , 3/\myint-1/red/${(x_4, y_3)}$
+        , 4/\myint-2/blue/${(x_5, y_2)}$
+    }
+    \foreach \x/\y/\mycolor/\mylabel in \mydata {
+        \node [dot={\mycolor}{\mylabel}] at (\x, \y) {};
+    }
+\end{tikzpicture}
+\end{document}

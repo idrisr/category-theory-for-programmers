@@ -1,0 +1,21 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[scale=0.8]
+	\tikzset{arrow-style/.style={arrows={-Stealth[scale=1.5]}}};
+	\tikzset{arc/.style={arrow-style}};
+	\tikzset{dashline/.style={arrow-style, dash pattern=on 5pt off 5pt}};
+	% \draw (0, 0) grid (4, 5);
+	\node (xy) at (2, 5) {$E$};
+	\node (x) at (0, 2.5) {$A$};
+	\node (y) at (4, 2.5) {$B$};
+	\node (a) at (2, 0) {$D$};
+	\draw[arc] (xy) to node[xshift=-1mm, left] {$\pi_1$} (x);
+	\draw[arc] (xy) to node[right] {$\pi_2$} (y);
+	\draw[arc] (a) to node[xshift=-2mm, left] {$f$} (x);
+	\draw[arc] (a) to node[right] {$g$} (y);
+	\draw[dashline] (a) to node[left] {} (xy);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[scale=1.4]
+    \tikzset{arrow-style/.style={thick, arrows={-Stealth[scale=1.5]}}};
+    \tikzset{arc/.style={arrow-style}};
+    \tikzset{dashline/.style={arrow-style, dash pattern=on 5pt off 5pt}};
+    % \draw (0, 0) grid (4, 4);
+    \node (yx) at (2, 4) {$X'\times Y'$};
+    \node (x) at (0, 1) {$X$};
+    \node (y) at (4, 1) {$Y$};
+    \node (x') at (0, 3) {$X'$};
+    \node (y') at (4, 3) {$Y'$};
+    \node (xy) at (2, 0) {$X\times Y$};
+    \draw[arc] (xy) to node[yshift=-1mm, left] {$\pi_1$} (x);
+    \draw[arc] (xy) to node[yshift=-1mm, right] {$\pi_2$} (y);
+    \draw[arc] (xy) to node[xshift=1mm, right] {$f$} (x');
+    \draw[arc] (xy) to node[left] {$g$} (y');
+    \draw[arc] (x) to node[left] {$m$} (x');
+    \draw[arc] (y) to node[right] {$n$} (y');
+    \draw[arc] (yx) to node[left,yshift=2mm] {$\pi'_1$} (x');
+    \draw[arc] (yx) to node[right,yshift=2mm] {$\pi'_2$} (y');
+    \draw[dashline] (xy) to node[left] {$\bracket{f, g}$} (yx);
+\end{tikzpicture}
+\end{document}
